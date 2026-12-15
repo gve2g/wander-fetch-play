@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#152e27">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="Wander Fetch">
+<meta name="application-name" content="Wander Fetch">
+<title>Wander Fetch</title>
+<meta name="description" content="A quiet game about the dog you bring home and the walks you take together. Play fetch in ten parks, teach tricks and follow Clara’s letters through the Pocket Atlas.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wander Fetch">
+<meta property="og:description" content="A quiet game about the dog you bring home and the walks you take together.">
+<meta property="og:image" content="art/cover.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="go.css">
+</head>
+<body>
+<p id="saveAlert" role="alert" hidden>Saving is unavailable. Check device storage before leaving the game.</p>
+<div id="stage">
+ <div id="photo"></div>
+ <div id="living" hidden><div class="wall" id="roomWall"><img id="framed" alt=""><div id="paneSnow" hidden></div><i class="glowLamp"></i><i class="steam"></i></div></div>
+ <canvas id="field" aria-label="Play Wander Fetch. Drag to look around, pinch to zoom, swipe up from the ball to throw. Use the space bar for a straight throw." tabindex="0"></canvas>
+ <div id="vignette"></div>
+ <div id="hud">
+  <header>
+   <button class="glass" id="park" aria-label="Change park"><span data-icon="pin"></span><span id="place"><strong>Vondelpark</strong><small>Amsterdam, Netherlands</small></span><span data-icon="down"></span></button>
+   <div class="right">
+    <button class="glass circle" id="goHome" aria-label="Main menu" data-icon="home"></button>
+    <button class="glass circle" id="sound" aria-label="Mute" data-icon="volume"></button>
+    <button class="glass circle" id="options" aria-label="Settings" data-icon="tune"></button>
+   </div>
+  </header>
+  <nav id="views">
+   <button id="spot" class="glass" aria-label="Next viewpoint"></button>
+   <button id="journalButton" class="glass circle" aria-label="Our journal" data-icon="book" hidden></button>
+   <button id="targets" class="glass" aria-pressed="false" aria-label="Targets"><span data-icon="target"></span><span id="targetText">Targets</span></button>
+  </nav>
+  <span id="earnedNow"></span>
+  <button id="parkPals" class="glass" aria-label="Park pals"><span data-icon="paw"></span>Park pals</button>
+  <button id="sitBench" class="glass" aria-label="Rest on a bench"><span data-icon="bench"></span>Bench</button>
+  <button class="glass circle" id="movie" aria-label="Record highlight"></button>
+  <button id="shutter" class="glass circle" aria-label="Take a park photo" data-icon="camera"></button>
+  <button id="resetView" class="glass" hidden aria-label="Centre camera on dog"></button>
+  <button class="glass" id="neighbour" hidden></button>
+  <div id="chapter" role="group" aria-label="Quest invitation" hidden>
+   <button id="invitation" aria-live="polite"></button>
+   <button id="dismissQuest" aria-label="Dismiss quest and keep in journal" data-icon="close"></button>
+  </div>
+  <section id="questPanel" hidden><button id="exitQuest" aria-label="Pause search and return to fetch" data-icon="close"></button><strong id="questTitle"></strong><span id="clue"></span><div><button id="abandon">Later</button><button id="listen"></button><button id="claim"></button></div></section>
+  <div id="lookHint"><span>↔</span> Drag to look around</div>
+  <div id="lesson" aria-label="Training" role="group" hidden></div>
+  <div id="toast" class="glass" role="status"></div>
+  <div id="love" hidden data-icon="heart"></div>
+  <div id="aim" hidden></div>
+  <section id="course" hidden aria-label="Five throws">
+   <div class="glass board"><div><b id="lane"></b><span id="pips"></span></div><b id="metres"></b><strong id="tally"></strong><button id="leaveRange" aria-label="Exit targets" data-icon="close"></button></div>
+   <span id="rules"></span>
+  </section>
+  <div class="glass" id="shotResult" hidden role="status"></div>
+  <div class="glass" id="scope" hidden><div id="bull"><i id="mark"></i></div><div><b id="reading"></b><span id="grade"></span></div></div>
+  <section id="den" hidden aria-label="At home">
+   <button id="backPark" class="glass" data-room="leave"><span data-icon="pin"></span>Back to park</button>
+   <div class="roomOptions"><button id="lampSwitch" class="glass" data-room="light" aria-label="Dim lights" data-icon="moon"></button><button class="glass" data-room="shop" aria-label="Decorate the room"><span data-icon="star"></span><span id="shopPoints"></span></button></div>
+   <div id="hotspots"></div>
+   <div id="denDock" class="tricks">
+    <button id="lookDog" data-room="centre" class="glass" hidden><span data-icon="paw"></span>Back to dog</button>
+    <b id="patLine" role="status"></b>
+    <aside id="encourage" hidden><button data-room="praise" class="glass" id="cheer"><span data-icon="heart"></span>Good dog!</button><button id="repeatCue" class="glass"></button></aside>
+    <div class="glass">
+     <button data-room="tricks"><span data-icon="spark"></span>Tricks</button>
+     <button data-room="groom"><span data-icon="paw"></span>Groom</button>
+     <button id="sleepNow" data-room="sleep">Sleep</button>
+     <button data-room="treat"><span data-icon="bone"></span>Treat</button>
+    </div>
+   </div>
+   <section hidden id="careMode" aria-label="Grooming and quiet time">
+    <div id="coatSurface" tabindex="0" role="application" aria-label="Stroke the dog or press Space"></div>
+    <div id="groomCursor" hidden></div>
+    <div class="careTop"><button class="glass circle" id="careExit" aria-label="Finish grooming" data-icon="close"></button><strong id="careTitle"></strong></div>
+    <div class="careFoot">
+     <div id="careHint" role="status"></div>
+     <div id="careAudio" class="glass" hidden></div>
+     <div id="careDock"></div>
+    </div>
+   </section>
+   <section id="denPanel" hidden aria-live="polite"></section>
+  </section>
+  <footer>
+   <button id="treats" class="action"><span class="glass circle" data-icon="bone"></span>Treats</button>
+   <div id="cue"><span id="flick" data-icon="swipe"></span><span id="hint">Swipe up to throw</span></div>
+   <button id="bag" class="action"><span class="glass circle" data-icon="bag"></span>Kit bag</button>
+  </footer>
+  <button id="send" class="glass" hidden></button>
+ </div>
+ <section id="pairPlay" aria-label="Play together" hidden></section>
+ <section id="outing" hidden aria-label="Park activity"></section>
+ <div id="wait"><span class="loading" data-icon="paw"></span><strong>Wander Fetch</strong><span id="loadingText">Getting the park ready…</span><button hidden id="retry">Try again</button></div>
+</div>
+<section id="welcome" aria-label="Wander Fetch main menu">
+ <div class="flares" aria-hidden="true"></div>
+ <div class="startTop">
+  <button id="titleSound" class="glass circle" data-icon="volume" aria-label="Mute"></button>
+  <button class="glass circle" id="titleSettings" aria-label="Settings" data-icon="tune"></button>
+ </div>
+ <div id="menu">
+  <h1 class="logotype" aria-label="Wander Fetch"><span class="wander">WANDER</span><span class="fetch">FETCH<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#ffcc45" stroke="#ffdc73" stroke-width="5"/><path d="M10 27Q49 22 46 6M14 77Q42 49 60 61T90 66" fill="none" stroke="#fff8d7" stroke-width="6" stroke-linecap="round"/><g fill="#174533" transform="translate(54 36) rotate(15) scale(.87)"><ellipse cx="-20" cy="-3" rx="5" ry="8" transform="rotate(-9)"/><ellipse cx="-8" cy="-12" rx="6" ry="9"/><ellipse cx="7" cy="-12" rx="6" ry="9"/><ellipse cx="20" cy="-4" rx="5" ry="8" transform="rotate(8)"/><path d="M-15 7Q0-12 15 7Q25 23 6 19Q0 17-6 19Q-25 23-15 7"/></g></svg></span></h1>
+  <div id="playChoices">
+   <button class="sunny" id="campaign"><span data-icon="book"></span><span><b id="campaignLabel">Campaign</b><small id="storyTag">Adopt a dog and follow their story</small></span></button>
+   <button class="milk" id="quick"><span data-icon="ball"></span><span><b>Just Play Fetch</b><small>Any dog, any park, no quests</small></span></button>
+   <button id="openStudio"><span data-icon="paw"></span><span><b id="studioCaption">Create my dog</b><small id="studioLine">12 breeds · Match a photo</small></span></button>
+  </div>
+ </div>
+ <section id="choose" hidden aria-label="Choose a dog"></section>
+ <div id="bootError" hidden>Unable to start the park. <button onclick="location.reload()">Retry</button></div>
+</section>
+<section id="studio" role="dialog" aria-modal="true" aria-label="Dog studio" hidden>
+ <div id="petStage">
+  <div class="studioHead"><button id="backStudio" aria-label="Cancel changes" data-icon="close"></button><strong>Dog studio</strong><button id="petZoom">Face</button></div>
+  <div class="petArt"><canvas id="petView" tabindex="0" aria-label="Rotate your dog by dragging or using the arrow keys"></canvas>
+  <div id="studioStatus" role="status"></div></div>
+  <div class="petLegend"><div><b id="breedName"></b><small id="petStatus"></small></div><span>↔ Drag to turn</span></div>
+ </div>
+ <div id="petDesk">
+  <nav id="studioTabs" aria-label="Customise your dog"></nav>
+  <div id="petOptions"></div>
+  <div id="studioPay" hidden><span id="studioOffer" role="status"></span><button id="studioRestore">Restore purchases</button></div>
+  <div id="petBottom"><label>Name<input id="petName" autocomplete="off" maxlength="15" placeholder="Sunny" enterkeyhint="done"></label><button id="saveDog" class="sunny">Save &amp; play</button></div>
+  <input type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif" aria-label="Choose a dog photo" hidden id="matchFile">
+ </div>
+</section>
+<dialog id="moviePanel" aria-label="Fetch highlights"></dialog>
+<dialog id="modal" aria-labelledby="sheetTitle"><div id="inside"></div></dialog>
+<noscript><p id="noScript">Wander Fetch needs JavaScript. Switch it on in your browser settings and reload this page.</p></noscript>
+<script>
+// Show a way forward when the game file is missing or this browser cannot run it.
+addEventListener('error',function(e){
+ var file=e.filename||(e.target&&e.target.src)||''
+ if(window.wanderStarted||!/(game|Boot)\.js/.test(file))return
+ var box=document.getElementById('bootError')
+ box.firstChild.textContent='Wander Fetch couldn’t start. Check your connection or update your browser. '
+ box.hidden=false
+},true)
+</script>
+<script defer src="game.js"></script>
+</body></html>
