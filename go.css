@@ -1000,3 +1000,11 @@ dialog button:focus-visible,dialog a:focus-visible,#studio button:focus-visible,
 #noScript{position:fixed;inset:auto 10% 4%;z-index:20;margin:0;padding:14px;border-radius:22px;background:#fffdf0;color:#153f35;text-align:center}
 /* Keepsakes at home sit in the room as objects. The photo card style is for the journal. */
 .souvenirHome .souvenir{background:none;padding:0;margin:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 4px 4px #1b0d0470)}
+#improve{border-radius:30px;padding:0 16px;font-weight:750;font-size:.92rem}
+#inside .fileStatus{margin:12px 0 0;line-height:1.45;text-align:center}
+#inside .fileStatus:empty{margin:0}
+#journeySummary{overflow-wrap:anywhere}
+#checkpoint .plain{font-size:.93rem}
+@media(min-aspect-ratio:9/10){
+ .startTop #improve{position:fixed;right:max(var(--edge),env(safe-area-inset-right));bottom:var(--bottom);min-height:40px}
+}
