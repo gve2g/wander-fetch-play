@@ -1,6 +1,6 @@
 Field recordings and sound effects
 
-All recordings were released under the CC0 1.0 Universal public domain dedication.
+The field recordings and effects were released under the CC0 1.0 Universal public domain dedication.
 https://creativecommons.org/publicdomain/zero/1.0/
 
 These are edited excerpts of the original recordings on Freesound. The ambient recordings have crossfades for looping. The recordings were filtered, adjusted for level and encoded as MP3s. These sounds illustrate the environments in the game. Only the tropical recording is identified as having been recorded in Singapore.
@@ -88,3 +88,11 @@ https://freesound.org/people/JoMungus/sounds/718021/
 reward
 Ukulele pluck by The83Project
 https://freesound.org/people/The83Project/sounds/818111/
+
+Original music for Wander Fetch
+
+Before we met and At the bend use Salamander Grand Piano v3 by Alexander Holm,
+remapped by kinwie. Samples were repitched, layered, filtered and mixed with room reverb.
+https://github.com/sfzinstruments/SalamanderGrandPiano
+Creative Commons Attribution 3.0 Unported
+https://creativecommons.org/licenses/by/3.0/
