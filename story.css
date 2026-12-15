@@ -124,6 +124,10 @@ body:has(#storyBook[open],#welcome:not([hidden])) #field{visibility:hidden}
 #dogs .wfPortrait{display:block;width:100%;aspect-ratio:1;border-radius:15px;background:radial-gradient(at 40% 26%,#f8deb3,#9d8968)}
 #dogs [data-portrait=loki]{background:radial-gradient(at 40% 20%,#cde4d2,#6b9985)}
 #dogs [data-portrait=pepper]{background:radial-gradient(at 40% 20%,#ffdaa7,#ce835e)}
+#dogs .wfPortrait.waiting{background-size:cover}
+#dogs .waiting[data-portrait=mocha]{background-image:url(art/mocha-portrait.webp)}
+#dogs .waiting[data-portrait=loki]{background-image:url(art/loki-portrait.webp)}
+#dogs .waiting[data-portrait=pepper]{background-image:url(art/pepper-portrait.webp)}
 #storyBook .wfImage:has(.wfLive){height:auto;aspect-ratio:720/420}
 .wfLive{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .wfImage:has(.wfLive):not(.door):before{content:"";position:absolute;inset:0;box-shadow:inset 0 0 40px #39190455;background:linear-gradient(#9c5b2723,transparent 45%,#2a180d20);backdrop-filter:blur(1.1px)}
