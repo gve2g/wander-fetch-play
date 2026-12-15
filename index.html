@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Wander Fetch">
 <meta name="application-name" content="Wander Fetch">
 <title>Wander Fetch</title>
-<meta name="description" content="A quiet game about the dog you bring home and the walks you take together. Play fetch in ten parks, teach tricks and follow Clara’s letters through the Pocket Atlas.">
+<meta name="description" content="A quiet game about the dog you bring home and the walks you take together. Play fetch in ten parks, teach tricks and dream about your first adventure together.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Wander Fetch">
 <meta property="og:description" content="A quiet game about the dog you bring home and the walks you take together.">
@@ -19,6 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="go.css">
+<link rel="stylesheet" href="story.css">
 </head>
 <body>
 <p id="saveAlert" role="alert" hidden>Saving is unavailable. Check device storage before leaving the game.</p>
@@ -31,6 +32,7 @@
   <header>
    <button class="glass" id="park" aria-label="Change park"><span data-icon="pin"></span><span id="place"><strong>Vondelpark</strong><small>Amsterdam, Netherlands</small></span><span data-icon="down"></span></button>
    <div class="right">
+    <button class="glass" id="firstTools" hidden aria-expanded="false" aria-controls="spot targets parkPals sitBench movie shutter bag treats">More</button>
     <button class="glass circle" id="goHome" aria-label="Main menu" data-icon="home"></button>
     <button class="glass circle" id="sound" aria-label="Mute" data-icon="volume"></button>
     <button class="glass circle" id="options" aria-label="Settings" data-icon="tune"></button>
@@ -41,6 +43,8 @@
    <button id="journalButton" class="glass circle" aria-label="Our journal" data-icon="book" hidden></button>
    <button id="targets" class="glass" aria-pressed="false" aria-label="Targets"><span data-icon="target"></span><span id="targetText">Targets</span></button>
   </nav>
+  <button class="glass" id="wakeUp" hidden>Wake up at home</button>
+  <button class="glass" id="ourSign" hidden></button>
   <span id="earnedNow"></span>
   <button id="parkPals" class="glass" aria-label="Park pals"><span data-icon="paw"></span>Park pals</button>
   <button id="sitBench" class="glass" aria-label="Rest on a bench"><span data-icon="bench"></span>Bench</button>
@@ -111,7 +115,7 @@
  <div id="menu">
   <h1 class="logotype" aria-label="Wander Fetch"><span class="wander">WANDER</span><span class="fetch">FETCH<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#ffcc45" stroke="#ffdc73" stroke-width="5"/><path d="M10 27Q49 22 46 6M14 77Q42 49 60 61T90 66" fill="none" stroke="#fff8d7" stroke-width="6" stroke-linecap="round"/><g fill="#174533" transform="translate(54 36) rotate(15) scale(.87)"><ellipse cx="-20" cy="-3" rx="5" ry="8" transform="rotate(-9)"/><ellipse cx="-8" cy="-12" rx="6" ry="9"/><ellipse cx="7" cy="-12" rx="6" ry="9"/><ellipse cx="20" cy="-4" rx="5" ry="8" transform="rotate(8)"/><path d="M-15 7Q0-12 15 7Q25 23 6 19Q0 17-6 19Q-25 23-15 7"/></g></svg></span></h1>
   <div id="playChoices">
-   <button class="sunny" id="campaign"><span data-icon="book"></span><span><b id="campaignLabel">Campaign</b><small id="storyTag">Adopt a dog and follow their story</small></span></button>
+   <button class="sunny" id="campaign"><span data-icon="book"></span><span><b id="campaignLabel">Our Story</b><small id="storyTag">Dream together · Take your first trip</small></span></button>
    <button class="milk" id="quick"><span data-icon="ball"></span><span><b>Just Play Fetch</b><small>Any dog, any park, no quests</small></span></button>
    <button id="openStudio"><span data-icon="paw"></span><span><b id="studioCaption">Create my dog</b><small id="studioLine">12 breeds · Match a photo</small></span></button>
   </div>
@@ -135,6 +139,7 @@
  </div>
 </section>
 <dialog id="moviePanel" aria-label="Fetch highlights"></dialog>
+<dialog id="storyBook" aria-labelledby="wfTitle"></dialog>
 <dialog id="modal" aria-labelledby="sheetTitle"><div id="inside"></div></dialog>
 <noscript><p id="noScript">Wander Fetch needs JavaScript. Switch it on in your browser settings and reload this page.</p></noscript>
 <script>
