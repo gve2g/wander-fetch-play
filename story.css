@@ -420,3 +420,24 @@ body:has(#storyBook[open],#welcome:not([hidden])) #field{visibility:hidden}
  .pgCover span,.pgCover svg,.pgCover:after{display:none}
  .pgCover small{border-radius:22px;padding:6px 14px;background:#10342be8;box-shadow:0 1px 5px #28120970;color:#ffecbf;font-size:1rem}
 }
+/* The opening film: words arrive after the picture, and the controls wait
+   out of the way until someone reaches for them. */
+.wfFilm #wfTitle{animation:wfSpeak 1.3s ease-out var(--speak,0ms) both,wfLeave .6s ease-in var(--leave,99s) forwards}
+.wfFilm.paused #wfTitle{animation:none}
+@keyframes wfSpeak{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes wfLeave{to{opacity:0}}
+
+.wfFilm :is(.wfByline,.wfCopy,.wfClose),.wfFilm .wfChoices>*{transition:opacity .5s}
+.wfFilm:not(.paused,.awake,.wfScript) :is(.wfByline,.wfCopy,.wfClose),
+.wfFilm:not(.paused,.awake,.wfScript) .wfChoices>:not([data-story=skip]){opacity:0;pointer-events:none}
+.wfFilm:not(.paused,.awake,.wfScript) [data-story=skip]{opacity:.62}
+.wfFilm.preparing .wfShot{background-image:none;background-color:#060b09}
+@media(prefers-reduced-motion:reduce){.wfFilm #wfTitle{animation:none}.wfFilm :is(.wfByline,.wfCopy,.wfClose),.wfFilm .wfChoices>*{transition:none}}
+/* With the controls away, let the picture run further down an upright screen. */
+@media(orientation:portrait){
+ .wfFilm .wfImage:after{background:linear-gradient(#0b151299,transparent 13%,transparent 60%,#0a1713cf 83%,#07130f)}
+ /* The deeper shade behind the controls fades in with them. */
+ .wfFilm .wfPaper:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s;
+  background:linear-gradient(#101b18 5%,transparent 20%,transparent 51%,#0e1c18 76%)}
+ .wfFilm:is(.paused,.awake) .wfPaper:after{opacity:1}
+}
