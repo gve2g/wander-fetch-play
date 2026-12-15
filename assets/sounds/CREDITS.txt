@@ -89,9 +89,11 @@ reward
 Ukulele pluck by The83Project
 https://freesound.org/people/The83Project/sounds/818111/
 
-Original music for Wander Fetch
+Music for Wander Fetch
 
-Before we met and At the bend use Salamander Grand Piano v3 by Alexander Holm,
+I’m Coming accompanies the opening film Before we met.
+
+At the bend, heard on the final walk, uses Salamander Grand Piano v3 by Alexander Holm,
 remapped by kinwie. Samples were repitched, layered, filtered and mixed with room reverb.
 https://github.com/sfzinstruments/SalamanderGrandPiano
 Creative Commons Attribution 3.0 Unported
