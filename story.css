@@ -427,6 +427,7 @@ body:has(#storyBook[open],#welcome:not([hidden])) #field{visibility:hidden}
 /* The opening film: words arrive after the picture, and the controls wait
    out of the way until someone reaches for them. */
 .wfFilm #wfTitle{animation:wfSpeak 1.3s ease-out var(--speak,0ms) both,wfLeave .6s ease-in var(--leave,99s) forwards}
+.wfFilm.preparing #wfTitle{animation-play-state:paused}
 .wfFilm.paused #wfTitle{animation:none}
 @keyframes wfSpeak{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 @keyframes wfLeave{to{opacity:0}}
